@@ -1,0 +1,24 @@
+{
+  "name": "soporte-ti-dif",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/domain.js && node --check src/firebase.js && node --test tests/*.test.js",
+    "apk": "npx eas-cli@latest build -p android --profile preview"
+  },
+  "dependencies": {
+    "expo": "~58.1.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-web": "~0.21.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
