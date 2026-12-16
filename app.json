@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Soporte TI DIF",
+    "slug": "soporte-ti-dif-academico",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "mx.edu.uvm.diego.soporteti",
+      "versionCode": 1,
+      "permissions": [],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"]
+    },
+    "ios": { "bundleIdentifier": "mx.edu.uvm.diego.soporteti", "supportsTablet": true },
+    "web": { "bundler": "metro" }
+  }
+}
