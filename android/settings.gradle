@@ -1,0 +1,38 @@
+pluginManagement {
+  def reactNativeGradlePlugin = file(
+    providers.exec {
+      workingDir(rootDir)
+      commandLine("/usr/local/bin/node", "--print", "require.resolve('@react-native/gradle-plugin/package.json', { paths: [require.resolve('react-native/package.json')] })")
+    }.standardOutput.asText.get().trim()
+  ).parentFile
+  includeBuild(reactNativeGradlePlugin)
+
+  def expoPluginsPath = file(
+    providers.exec {
+      workingDir(rootDir)
+      commandLine("/usr/local/bin/node", "--print", "require.resolve('expo-modules-autolinking/package.json', { paths: [require.resolve('expo/package.json')] })")
+    }.standardOutput.asText.get().trim()
+  ).parentFile.toPath().resolve("android/expo-gradle-plugin").toFile()
+  includeBuild(expoPluginsPath)
+}
+
+plugins {
+  id("com.facebook.react.settings")
+  id("expo-autolinking-settings")
+}
+
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+  if (System.getenv('EXPO_USE_COMMUNITY_AUTOLINKING') == '1') {
+    ex.autolinkLibrariesFromCommand()
+  } else {
+    ex.autolinkLibrariesFromCommand(expoAutolinking.rnConfigCommand)
+  }
+}
+expoAutolinking.useExpoModules()
+
+rootProject.name = 'Soporte TI DIF'
+
+expoAutolinking.useExpoVersionCatalog()
+
+include ':app'
+includeBuild(expoAutolinking.reactNativeGradlePlugin)
