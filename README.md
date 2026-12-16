@@ -1,19 +1,17 @@
-# Soporte TI DIF Académico
+# Soporte TI DIF
 
-Prototipo Expo/React Native para la Actividad 8. Incluye autenticación con Firebase, CRUD de reportes e inventario y acceso a Firestore mediante API REST.
+Proyecto escolar de la materia Soluciones de Programación Móvil. Es un prototipo para registrar y dar seguimiento a solicitudes de soporte técnico y consultar un inventario de equipos.
 
-## Configuración rápida
+La aplicación permite iniciar sesión, crear reportes, verlos, editar sus datos y eliminarlos. Está desarrollada con React Native y Expo. Utiliza Firebase Authentication para el acceso y Cloud Firestore para guardar la información.
 
-1. En Firebase Console abre **Configuración del proyecto > Tus apps** y copia la clave de la app web.
-2. Crea `.env` a partir de `.env.example`:
+## Ejecutar el proyecto
 
-```text
-EXPO_PUBLIC_FIREBASE_PROJECT_ID=soporte-ti-dif-academico
-EXPO_PUBLIC_FIREBASE_API_KEY=TU_API_KEY
-```
+1. Instalar Node.js.
+2. Descargar este repositorio e instalar las dependencias con `npm install`.
+3. Copiar `.env.example` a `.env` y completar los datos del proyecto de Firebase.
+4. Iniciar el proyecto con `npx expo start`.
+5. Abrirlo en Expo Go o en un emulador Android.
 
-3. Crea en Firebase Authentication un usuario de prueba con correo y contraseña.
-4. Ejecuta `npm install` y después `npx expo start`.
-5. Abre el proyecto en Expo Go o en el navegador web.
+Las reglas propuestas para la base de datos están en `firestore.rules`. La carpeta `tests` contiene pruebas de validación.
 
-La app demuestra inicio de sesión, creación, consulta, actualización y eliminación. Las reglas recomendadas están en `firestore.rules`.
+Este repositorio contiene el código del prototipo. El APK se entrega por separado junto con el reporte de la actividad.
